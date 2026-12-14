@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MercadoGlobal S.A.S - Tienda en línea de tecnología, hogar y moda con envíos a toda Colombia.">
+  <title>MercadoGlobal S.A.S | Tu mercado en línea</title>
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Bootstrap 5.3 (copia local: el sitio no depende de servidores externos) -->
+  <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <!-- Íconos de Bootstrap -->
+  <link href="vendor/icons/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Estilos propios (incluye las tipografías Poppins e Inter) -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===================== NAVEGACIÓN ===================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-mg sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#inicio">
+        <i class="bi bi-globe2"></i> Mercado<span class="text-accent">Global</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categorias">Categorías</a></li>
+          <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="#agil">Metodología ágil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proyecto">El proyecto</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item ms-lg-3 my-2 my-lg-0">
+            <button class="btn btn-outline-light position-relative me-3" data-bs-toggle="offcanvas" data-bs-target="#favoritos" aria-label="Ver favoritos">
+              <i class="bi bi-heart"></i>
+              <span id="contadorFavoritos" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+            </button>
+            <button class="btn btn-accent position-relative" data-bs-toggle="offcanvas" data-bs-target="#carrito" aria-label="Ver carrito">
+              <i class="bi bi-cart3"></i>
+              <span id="contadorCarrito" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <header id="inicio" class="hero text-white">
+    <div class="container py-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-accent text-dark mb-3">Envíos a toda Colombia</span>
+          <h1 class="display-5 fw-bold">Todo lo que necesitas, en un solo mercado</h1>
+          <p class="lead my-4">
+            En MercadoGlobal S.A.S conectamos a los hogares colombianos con productos de tecnología,
+            hogar y moda a precios justos, con pagos seguros y entregas rápidas.
+          </p>
+          <a href="#productos" class="btn btn-accent btn-lg me-2">Ver productos</a>
+          <a href="#nosotros" class="btn btn-outline-light btn-lg">Conócenos</a>
+        </div>
+        <div class="col-lg-5">
+          <div class="row g-3 text-center">
+            <div class="col-6"><div class="stat"><strong>+5.000</strong><span>clientes</span></div></div>
+            <div class="col-6"><div class="stat"><strong>48 h</strong><span>entrega promedio</span></div></div>
+            <div class="col-6"><div class="stat"><strong>32</strong><span>departamentos</span></div></div>
+            <div class="col-6"><div class="stat"><strong>100%</strong><span>pago seguro</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== CATEGORÍAS ===================== -->
+  <section id="categorias" class="py-5">
+    <div class="container">
+      <h2 class="section-title">Categorías</h2>
+      <p class="text-muted mb-4">Haz clic en una categoría para filtrar el catálogo.</p>
+      <div class="row g-3" id="listaCategorias">
+        <!-- Generado con JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCTOS ===================== -->
+  <section id="productos" class="py-5 bg-light">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+          <h2 class="section-title mb-1">Productos destacados</h2>
+          <p class="text-muted mb-0" id="textoFiltro">Mostrando todas las categorías</p>
+        </div>
+        <div class="d-flex gap-2">
+          <input type="search" id="buscador" class="form-control" placeholder="Buscar producto o categoría..." aria-label="Buscar producto">
+          <select id="orden" class="form-select w-auto orden" aria-label="Ordenar">
+            <option value="relevancia">Relevancia</option>
+            <option value="menor">Menor precio</option>
+            <option value="mayor">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+      <div class="row g-4" id="listaProductos">
+        <!-- Generado con JavaScript -->
+      </div>
+      <p id="sinResultados" class="text-center text-muted py-5 d-none">
+        <i class="bi bi-search fs-1 d-block mb-2"></i> No encontramos productos con ese criterio.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== NOSOTROS ===================== -->
+  <section id="nosotros" class="py-5">
+    <div class="container">
+      <h2 class="section-title">¿Quiénes somos?</h2>
+      <div class="row g-4 mt-1">
+        <div class="col-md-6">
+          <p>
+            <strong>MercadoGlobal S.A.S</strong> es una empresa colombiana de comercio electrónico que nació
+            para resolver un problema concreto: muchas pequeñas tiendas tenían buenos productos, pero no tenían
+            un canal digital para venderlos. Nuestra plataforma reúne su catálogo, gestiona los pedidos y los pagos
+            y coordina la entrega hasta la puerta del cliente.
+          </p>
+          <p>
+            Con este sitio web automatizamos procesos que antes se hacían a mano: consultar el inventario,
+            tomar pedidos por teléfono y registrar ventas en hojas de cálculo.
+          </p>
+        </div>
+        <div class="col-md-6">
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="info-card">
+                <i class="bi bi-bullseye"></i>
+                <div><h3 class="h6">Misión</h3>
+                <p class="mb-0">Ofrecer una experiencia de compra en línea sencilla, segura y confiable que acerque los productos de calidad a todos los colombianos.</p></div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="info-card">
+                <i class="bi bi-eye"></i>
+                <div><h3 class="h6">Visión</h3>
+                <p class="mb-0">Ser en 2030 el marketplace de referencia para las pymes de Colombia y Latinoamérica.</p></div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="info-card">
+                <i class="bi bi-heart"></i>
+                <div><h3 class="h6">Valores</h3>
+                <p class="mb-0">Confianza, innovación, servicio al cliente y responsabilidad con nuestros aliados.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beneficios -->
+      <div class="row g-4 mt-4 text-center">
+        <div class="col-6 col-md-3"><div class="beneficio"><i class="bi bi-truck"></i><h3 class="h6">Envío rápido</h3><p>Entregas en 24 a 72 horas.</p></div></div>
+        <div class="col-6 col-md-3"><div class="beneficio"><i class="bi bi-shield-check"></i><h3 class="h6">Pago seguro</h3><p>PSE, tarjetas y contraentrega.</p></div></div>
+        <div class="col-6 col-md-3"><div class="beneficio"><i class="bi bi-arrow-repeat"></i><h3 class="h6">Devoluciones</h3><p>30 días para cambios.</p></div></div>
+        <div class="col-6 col-md-3"><div class="beneficio"><i class="bi bi-headset"></i><h3 class="h6">Soporte</h3><p>Atención por chat y WhatsApp.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== METODOLOGÍA ÁGIL (versión 2.0) ===================== -->
+  <section id="agil" class="py-5">
+    <div class="container">
+      <h2 class="section-title">Metodología ágil: Kanban</h2>
+      <p class="text-muted mb-4">La versión 2.0 del sitio se desarrolló con Kanban: el trabajo se visualiza en un tablero,
+        se limita el trabajo en progreso (WIP) y cada mejora se entrega cuando está lista.
+        Usa el selector para ver cómo avanzaron las tarjetas durante la iteración.</p>
+
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3" role="group" aria-label="Momento de la iteración" id="selectorTablero"></div>
+
+      <div class="kanban" id="tableroKanban" aria-live="polite"><!-- Generado con JavaScript --></div>
+      <p class="small text-muted mt-2"><i class="bi bi-info-circle"></i> Límites WIP: En progreso máx. 2 tarjetas · En pruebas máx. 2 tarjetas. Una columna en rojo indica que superó su límite.</p>
+
+      <div class="row g-4 mt-2">
+        <div class="col-lg-7">
+          <h3 class="h5 text-mg"><i class="bi bi-bug"></i> Registro de incidencias</h3>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle bg-white shadow-sm tabla-incidencias">
+              <thead class="thead-mg"><tr><th>ID</th><th>Incidencia</th><th>Prioridad</th><th>Estado</th></tr></thead>
+              <tbody id="tablaIncidencias"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <h3 class="h5 text-mg"><i class="bi bi-stars"></i> Novedades de la versión 2.0</h3>
+          <ul class="list-group shadow-sm novedades">
+            <li class="list-group-item"><i class="bi bi-zoom-in"></i> Ficha de detalle de cada producto.</li>
+            <li class="list-group-item"><i class="bi bi-heart"></i> Lista de favoritos que se conserva al recargar.</li>
+            <li class="list-group-item"><i class="bi bi-credit-card"></i> Proceso de pago con datos de envío y método de pago (simulado).</li>
+            <li class="list-group-item"><i class="bi bi-ticket-perforated"></i> Cupón de descuento <strong>BIENVENIDO10</strong>.</li>
+            <li class="list-group-item"><i class="bi bi-truck"></i> Barra que muestra cuánto falta para el envío gratis.</li>
+            <li class="list-group-item"><i class="bi bi-search"></i> Búsqueda sin importar tildes ni mayúsculas, también por categoría.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EL PROYECTO (requisitos de la actividad) ===================== -->
+  <section id="proyecto" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title">El proyecto</h2>
+      <p class="text-muted">Desarrollo del prototipo web de MercadoGlobal S.A.S · Arquitectura de Software · Corporación Universitaria Iberoamericana</p>
+
+      <div class="row g-4 mt-1">
+        <!-- Video de demostración -->
+        <div class="col-lg-7">
+          <h3 class="h5"><i class="bi bi-play-circle"></i> Video de la demostración</h3>
+          <!--
+            PARA AGREGAR TU VIDEO: sube el video a YouTube (puede ser "No listado"),
+            copia el ID (lo que va después de watch?v=) y pégalo en data-video-id.
+            Ejemplo: https://www.youtube.com/watch?v=abc123XYZ  ->  data-video-id="abc123XYZ"
+          -->
+          <div id="contenedorVideo" class="ratio ratio-16x9 rounded overflow-hidden shadow-sm" data-video-id=""></div>
+        </div>
+
+        <!-- Tecnologías -->
+        <div class="col-lg-5">
+          <h3 class="h5"><i class="bi bi-tools"></i> Herramientas utilizadas</h3>
+          <ul class="list-group mb-4">
+            <li class="list-group-item"><strong>HTML5:</strong> estructura semántica del sitio.</li>
+            <li class="list-group-item"><strong>CSS3:</strong> estilos propios, variables de color y diseño responsive.</li>
+            <li class="list-group-item"><strong>Bootstrap 5:</strong> rejilla, menú, tarjetas y carrito lateral.</li>
+            <li class="list-group-item"><strong>JavaScript:</strong> catálogo dinámico, filtros, búsqueda, carrito y validación del formulario.</li>
+            <li class="list-group-item"><strong>Visual Studio Code:</strong> editor de código.</li>
+            <li class="list-group-item"><strong>GitHub Pages:</strong> hosting gratuito.</li>
+            <li class="list-group-item"><strong>GitHub Projects e Issues:</strong> tablero Kanban y seguimiento de errores (versión 2.0).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tiempo de dedicación -->
+      <h3 class="h5 mt-4"><i class="bi bi-clock-history"></i> Tiempo de dedicación</h3>
+      <!-- EDITA LAS HORAS con el tiempo real que dedicó tu equipo -->
+      <div class="table-responsive">
+        <table class="table table-striped align-middle bg-white shadow-sm">
+          <thead class="thead-mg">
+            <tr><th>Fase</th><th>Actividades</th><th class="text-end">Horas</th></tr>
+          </thead>
+          <tbody id="tablaTiempo">
+            <tr><td>Análisis</td><td>Revisión del caso MercadoGlobal y de los requerimientos</td><td class="text-end horas">3</td></tr>
+            <tr><td>Diseño</td><td>Ajuste de la maqueta, colores y tipografía (actividad 2)</td><td class="text-end horas">4</td></tr>
+            <tr><td>Maquetación</td><td>Estructura HTML y estilos CSS con Bootstrap</td><td class="text-end horas">6</td></tr>
+            <tr><td>Programación</td><td>Catálogo, filtros, carrito y formulario en JavaScript</td><td class="text-end horas">6</td></tr>
+            <tr><td>Publicación</td><td>Selección del hosting gratuito y despliegue</td><td class="text-end horas">2</td></tr>
+            <tr><td>Video</td><td>Grabación y edición del video explicativo</td><td class="text-end horas">3</td></tr>
+            <tr><td>Iteración ágil (v2.0)</td><td>Historias de usuario, tablero Kanban, mejoras, pruebas y corrección de errores</td><td class="text-end horas">14</td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="fw-bold"><td colspan="2">Total</td><td class="text-end" id="totalHoras">0</td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Equipo -->
+      <h3 class="h5 mt-4"><i class="bi bi-people"></i> Equipo de trabajo</h3>
+      <!-- AGREGA a los integrantes de tu grupo -->
+      <div class="row g-3">
+        <div class="col-sm-6 col-md-4">
+          <div class="equipo"><i class="bi bi-person-circle"></i><div><strong>Heidy Natalia Venegas Cardenas</strong><br><small class="text-muted">Desarrollo y diseño</small></div></div>
+        </div>
+      </div>
+      <p class="small text-muted mt-3">Docente: Cristian Toro · Curso Arquitectura de Software (26102026_C2_202634)</p>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACTO ===================== -->
+  <section id="contacto" class="py-5">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-5">
+          <h2 class="section-title">Contáctanos</h2>
+          <p>¿Quieres vender tus productos en MercadoGlobal o tienes una pregunta sobre tu pedido? Escríbenos.</p>
+          <ul class="list-unstyled contacto-datos">
+            <li><i class="bi bi-geo-alt"></i> Bogotá D.C., Colombia</li>
+            <li><i class="bi bi-envelope"></i> contacto@mercadoglobal.com.co</li>
+            <li><i class="bi bi-whatsapp"></i> +57 300 000 0000</li>
+            <li><i class="bi bi-clock"></i> Lunes a sábado, 8:00 a.m. – 6:00 p.m.</li>
+          </ul>
+        </div>
+        <div class="col-lg-7">
+          <form id="formContacto" class="p-4 bg-light rounded shadow-sm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="nombre" required minlength="3">
+                <div class="invalid-feedback">Escribe tu nombre (mínimo 3 letras).</div>
+              </div>
+              <div class="col-md-6">
+                <label for="correo" class="form-label">Correo</label>
+                <input type="email" class="form-control" id="correo" required>
+                <div class="invalid-feedback">Escribe un correo válido.</div>
+              </div>
+              <div class="col-12">
+                <label for="asunto" class="form-label">Asunto</label>
+                <select id="asunto" class="form-select" required>
+                  <option value="">Selecciona...</option>
+                  <option>Estado de mi pedido</option>
+                  <option>Quiero vender en MercadoGlobal</option>
+                  <option>Devoluciones</option>
+                  <option>Otro</option>
+                </select>
+                <div class="invalid-feedback">Selecciona un asunto.</div>
+              </div>
+              <div class="col-12">
+                <label for="mensaje" class="form-label">Mensaje</label>
+                <textarea id="mensaje" class="form-control" rows="4" required minlength="10"></textarea>
+                <div class="invalid-feedback">El mensaje debe tener al menos 10 caracteres.</div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-mg w-100">Enviar mensaje</button>
+              </div>
+            </div>
+            <div id="alertaForm" class="alert alert-success mt-3 d-none" role="alert"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-mg text-white py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>&copy; <span id="anio"></span> MercadoGlobal S.A.S · Empresa ficticia con fines académicos</span>
+      <span>
+        <a href="#inicio" class="text-white me-3" aria-label="Volver arriba"><i class="bi bi-arrow-up-circle"></i> Arriba</a>
+        <a href="#contacto" class="text-white me-2" aria-label="Facebook de MercadoGlobal"><i class="bi bi-facebook"></i></a><a href="#contacto" class="text-white me-2" aria-label="Instagram de MercadoGlobal"><i class="bi bi-instagram"></i></a><a href="#contacto" class="text-white" aria-label="TikTok de MercadoGlobal"><i class="bi bi-tiktok"></i></a>
+        <span class="ms-3 small opacity-75">Versión 2.0</span>
+      </span>
+    </div>
+  </footer>
+
+  <!-- ===================== CARRITO (offcanvas) ===================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="carrito" aria-labelledby="tituloCarrito">
+    <div class="offcanvas-header bg-mg text-white">
+      <h2 class="offcanvas-title h5" id="tituloCarrito"><i class="bi bi-cart3"></i> Tu carrito</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <ul class="list-group list-group-flush flex-grow-1" id="itemsCarrito"></ul>
+      <div class="border-top pt-3">
+        <div id="metaEnvio" class="meta-envio mb-3">
+          <div class="small mb-1" id="textoMetaEnvio">Agrega productos para ver tu envío.</div>
+          <div class="progress" role="progressbar" aria-label="Avance hacia el envío gratis" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" id="barraEnvio" style="width:0%"></div>
+          </div>
+        </div>
+        <form id="formCupon" class="input-group input-group-sm mb-1" novalidate>
+          <input type="text" class="form-control" id="cupon" placeholder="Cupón de descuento" aria-label="Cupón de descuento" autocomplete="off">
+          <button class="btn btn-outline-secondary" type="submit">Aplicar</button>
+        </form>
+        <div class="small mb-3" id="mensajeCupon" aria-live="polite"></div>
+        <div class="d-flex justify-content-between"><span>Subtotal</span><span id="subtotal">$0</span></div>
+        <div class="d-flex justify-content-between text-success d-none" id="filaDescuento"><span>Descuento (10 %)</span><span id="descuento">$0</span></div>
+        <div class="d-flex justify-content-between"><span>Envío</span><span id="envio">$0</span></div>
+        <div class="d-flex justify-content-between fw-bold fs-5 mt-2"><span>Total</span><span id="total">$0</span></div>
+        <small class="text-muted d-block mb-3">Envío gratis en compras desde $150.000</small>
+        <button class="btn btn-mg w-100 mb-2" id="btnPagar">Finalizar compra</button>
+        <button class="btn btn-outline-secondary w-100" id="btnVaciar">Vaciar carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FAVORITOS (offcanvas) ===================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="favoritos" aria-labelledby="tituloFavoritos">
+    <div class="offcanvas-header bg-mg text-white">
+      <h2 class="offcanvas-title h5" id="tituloFavoritos"><i class="bi bi-heart"></i> Tus favoritos</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-group list-group-flush" id="itemsFavoritos"></ul>
+    </div>
+  </div>
+
+  <!-- ===================== DETALLE DE PRODUCTO (modal) ===================== -->
+  <div class="modal fade" id="modalDetalle" tabindex="-1" aria-labelledby="tituloDetalle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content detalle">
+        <div class="row g-0">
+          <div class="col-md-5"><div class="detalle-imagen" id="detalleImagen"></div></div>
+          <div class="col-md-7">
+            <div class="modal-header border-0 pb-0">
+              <small class="text-muted text-uppercase" id="detalleCategoria"></small>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body pt-1">
+              <h2 class="h4 modal-title" id="tituloDetalle"></h2>
+              <div class="estrellas mb-2" id="detalleEstrellas"></div>
+              <p id="detalleDescripcion"></p>
+              <ul class="small text-muted list-unstyled mb-3" id="detalleDatos"></ul>
+              <div id="detalleAntes" class="precio-antes"></div>
+              <div id="detallePrecio" class="precio mb-3"></div>
+              <div class="d-flex gap-2 align-items-center flex-wrap">
+                <div class="btn-group" role="group" aria-label="Cantidad">
+                  <button class="btn btn-outline-secondary" id="detalleMenos" aria-label="Quitar uno">−</button>
+                  <span class="btn btn-light disabled" id="detalleCantidad">1</span>
+                  <button class="btn btn-outline-secondary" id="detalleMas" aria-label="Agregar uno">+</button>
+                </div>
+                <button class="btn btn-mg flex-grow-1" id="detalleAgregar"><i class="bi bi-cart-plus"></i> Agregar al carrito</button>
+                <button class="btn btn-outline-danger" id="detalleFavorito" aria-label="Agregar a favoritos"><i class="bi bi-heart"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PROCESO DE PAGO (modal) ===================== -->
+  <div class="modal fade" id="modalPago" tabindex="-1" aria-labelledby="tituloPago" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-mg text-white">
+          <h2 class="modal-title h5" id="tituloPago"><i class="bi bi-credit-card"></i> Finalizar compra</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="pasoDatos">
+            <div class="alert alert-warning small py-2"><i class="bi bi-info-circle"></i> Simulación académica: no escribas datos bancarios reales; el sitio no procesa pagos.</div>
+            <form id="formPago" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="pagoNombre" class="form-label">Nombre completo</label>
+                  <input type="text" class="form-control" id="pagoNombre" required minlength="3" autocomplete="name">
+                  <div class="invalid-feedback">Escribe tu nombre completo.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="pagoCelular" class="form-label">Celular</label>
+                  <input type="tel" class="form-control" id="pagoCelular" required pattern="3[0-9]{9}" placeholder="3001234567" autocomplete="tel">
+                  <div class="invalid-feedback">Escribe un celular colombiano de 10 dígitos que empiece por 3.</div>
+                </div>
+                <div class="col-md-5">
+                  <label for="pagoCiudad" class="form-label">Ciudad</label>
+                  <select id="pagoCiudad" class="form-select" required>
+                    <option value="">Selecciona...</option>
+                    <option>Bogotá D.C.</option><option>Medellín</option><option>Cali</option>
+                    <option>Barranquilla</option><option>Bucaramanga</option><option>Fusagasugá</option><option>Otra ciudad</option>
+                  </select>
+                  <div class="invalid-feedback">Selecciona tu ciudad.</div>
+                </div>
+                <div class="col-md-7">
+                  <label for="pagoDireccion" class="form-label">Dirección de entrega</label>
+                  <input type="text" class="form-control" id="pagoDireccion" required minlength="6" placeholder="Calle 10 # 5-20, apto 301" autocomplete="street-address">
+                  <div class="invalid-feedback">Escribe la dirección completa.</div>
+                </div>
+                <div class="col-12">
+                  <span class="form-label d-block">Método de pago</span>
+                  <div class="row g-2" id="metodosPago">
+                    <div class="col-sm-4"><input type="radio" class="btn-check" name="metodo" id="mPse" value="PSE" required><label class="btn btn-metodo w-100" for="mPse"><i class="bi bi-bank"></i> PSE</label></div>
+                    <div class="col-sm-4"><input type="radio" class="btn-check" name="metodo" id="mTarjeta" value="Tarjeta"><label class="btn btn-metodo w-100" for="mTarjeta"><i class="bi bi-credit-card-2-front"></i> Tarjeta</label></div>
+                    <div class="col-sm-4"><input type="radio" class="btn-check" name="metodo" id="mContra" value="Contraentrega"><label class="btn btn-metodo w-100" for="mContra"><i class="bi bi-cash-coin"></i> Contraentrega</label></div>
+                  </div>
+                  <div class="text-danger small mt-1 d-none" id="errorMetodo">Elige un método de pago.</div>
+                </div>
+              </div>
+              <div class="resumen-pago mt-4" id="resumenPago"></div>
+              <button type="submit" class="btn btn-accent btn-lg w-100 mt-3">Confirmar pedido</button>
+            </form>
+          </div>
+          <div id="pasoConfirmacion" class="text-center py-4 d-none">
+            <i class="bi bi-check-circle-fill text-success display-3"></i>
+            <h3 class="h4 mt-3">¡Pedido confirmado!</h3>
+            <p id="textoConfirmacion" class="mb-1"></p>
+            <p class="small text-muted">Esta compra es una simulación con fines académicos.</p>
+            <button class="btn btn-mg" id="btnSeguir" data-bs-dismiss="modal">Seguir comprando</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aviso flotante -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast text-bg-dark" role="status" aria-live="polite">
+      <div class="toast-body" id="toastTexto"></div>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
