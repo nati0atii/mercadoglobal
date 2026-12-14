@@ -1,0 +1,246 @@
+/* =========================================================
+   MercadoGlobal S.A.S — Hoja de estilos propia
+   Paleta, tipografía y componentes definidos en la maqueta
+   ========================================================= */
+
+/* ---------- Tipografías locales ---------- */
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("../vendor/fonts/poppins-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("../vendor/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-display: swap; src: url("../vendor/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("../vendor/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("../vendor/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("../vendor/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+
+/* ---------- Variables de diseño ---------- */
+:root {
+  --mg-azul: #0B3C5D;        /* principal: confianza y seguridad */
+  --mg-azul-oscuro: #072A42;
+  --mg-turquesa: #1B998B;    /* secundario: frescura, éxito, envíos */
+  --mg-ambar: #FFB703;       /* acento: llamadas a la acción y ofertas */
+  --mg-ambar-oscuro: #E09F00;
+  --mg-fondo: #F5F7FA;       /* neutro claro para secciones alternas */
+  --mg-texto: #1F2933;       /* texto principal */
+  --mg-gris: #5F6B7A;        /* texto secundario */
+  --mg-radio: 14px;          /* bordes redondeados: cercanía */
+  --mg-sombra: 0 8px 24px rgba(11, 60, 93, .10);
+
+  --bs-body-font-family: "Inter", system-ui, sans-serif;
+  --bs-body-color: var(--mg-texto);
+  --bs-secondary-color: var(--mg-gris);
+  --bs-light-rgb: 245, 247, 250;
+}
+
+body { font-size: 1rem; line-height: 1.6; }
+html { scroll-padding-top: 72px; }
+
+h1, h2, h3, h4, h5, h6, .navbar-brand, .btn, .section-title {
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- Utilidades de color ---------- */
+.bg-mg { background-color: var(--mg-azul) !important; }
+.bg-accent { background-color: var(--mg-ambar) !important; }
+.text-accent { color: var(--mg-ambar) !important; }
+
+.btn-mg {
+  background: var(--mg-azul); color: #fff; border: none;
+  border-radius: 10px; padding: .65rem 1.2rem; font-weight: 600;
+}
+.btn-mg:hover, .btn-mg:focus { background: var(--mg-azul-oscuro); color: #fff; }
+
+.btn-accent {
+  background: var(--mg-ambar); color: var(--mg-azul-oscuro); border: none;
+  border-radius: 10px; font-weight: 600;
+}
+.btn-accent:hover, .btn-accent:focus { background: var(--mg-ambar-oscuro); color: var(--mg-azul-oscuro); }
+
+.btn-outline-light { border-radius: 10px; font-weight: 600; }
+
+/* ---------- Navegación ---------- */
+.navbar { padding-block: .75rem; }
+.navbar-brand { font-size: 1.35rem; letter-spacing: -.3px; }
+.navbar-brand .bi { color: var(--mg-ambar); margin-right: .2rem; }
+.navbar .nav-link { font-weight: 500; color: rgba(255,255,255,.85); }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: var(--mg-ambar); }
+
+/* ---------- Hero ---------- */
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(27,153,139,.55), transparent 45%),
+    linear-gradient(135deg, var(--mg-azul) 0%, var(--mg-azul-oscuro) 100%);
+  padding-block: 3rem;
+}
+.hero h1 { line-height: 1.15; }
+.hero .lead { color: rgba(255,255,255,.88); max-width: 40rem; }
+.stat {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--mg-radio); padding: 1.25rem .75rem;
+  backdrop-filter: blur(4px);
+}
+.stat strong { display: block; font-family: "Poppins"; font-size: 1.9rem; color: var(--mg-ambar); }
+.stat span { font-size: .9rem; color: rgba(255,255,255,.85); }
+
+/* ---------- Títulos de sección ---------- */
+.section-title { font-weight: 700; color: var(--mg-azul); position: relative; padding-bottom: .5rem; margin-bottom: 1rem; }
+.section-title::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 56px; height: 4px; border-radius: 4px; background: var(--mg-ambar);
+}
+
+/* ---------- Categorías ---------- */
+.categoria {
+  width: 100%; border: 2px solid transparent; background: #fff;
+  border-radius: var(--mg-radio); box-shadow: var(--mg-sombra);
+  padding: 1.25rem .75rem; text-align: center; transition: .2s ease;
+  color: var(--mg-texto);
+}
+.categoria .bi { font-size: 2rem; color: var(--mg-turquesa); display: block; margin-bottom: .35rem; }
+.categoria span { font-weight: 600; font-family: "Poppins"; font-size: .95rem; }
+.categoria:hover { transform: translateY(-3px); border-color: var(--mg-turquesa); }
+.categoria.activa { border-color: var(--mg-ambar); background: #FFF8E6; }
+
+/* ---------- Tarjetas de producto ---------- */
+.producto {
+  border: none; border-radius: var(--mg-radio); overflow: hidden;
+  box-shadow: var(--mg-sombra); transition: transform .2s ease, box-shadow .2s ease; height: 100%;
+}
+.producto:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(11,60,93,.16); }
+.producto .imagen {
+  height: 170px; display: flex; align-items: center; justify-content: center; position: relative;
+}
+.producto .imagen .bi { font-size: 4rem; color: #fff; filter: drop-shadow(0 4px 8px rgba(0,0,0,.2)); }
+.producto .etiqueta {
+  position: absolute; top: .75rem; left: .75rem;
+  background: var(--mg-ambar); color: var(--mg-azul-oscuro);
+  font-size: .75rem; font-weight: 700; padding: .2rem .6rem; border-radius: 20px;
+}
+.producto .card-title { font-family: "Poppins"; font-size: 1rem; font-weight: 600; }
+.producto .precio { font-family: "Poppins"; font-size: 1.25rem; font-weight: 700; color: var(--mg-azul); }
+.producto .precio-antes { text-decoration: line-through; color: var(--mg-gris); font-size: .85rem; }
+.producto .estrellas { color: var(--mg-ambar); font-size: .85rem; }
+
+.img-tecnologia { background: linear-gradient(135deg, #0B3C5D, #2E6F9E); }
+.img-hogar      { background: linear-gradient(135deg, #1B998B, #4CC9B0); }
+.img-moda       { background: linear-gradient(135deg, #B5446E, #E5739D); }
+.img-deportes   { background: linear-gradient(135deg, #E07A1F, #FFB703); }
+.img-belleza    { background: linear-gradient(135deg, #6C4AB6, #9C7BE0); }
+.img-mercado    { background: linear-gradient(135deg, #3A7D44, #7CB66D); }
+
+/* ---------- Nosotros ---------- */
+.info-card {
+  display: flex; gap: 1rem; align-items: flex-start;
+  background: var(--mg-fondo); border-left: 4px solid var(--mg-turquesa);
+  border-radius: var(--mg-radio); padding: 1rem 1.25rem;
+}
+.info-card .bi { font-size: 1.6rem; color: var(--mg-turquesa); }
+.info-card h3 { color: var(--mg-azul); font-weight: 600; margin-bottom: .25rem; }
+.beneficio {
+  background: #fff; border-radius: var(--mg-radio); box-shadow: var(--mg-sombra);
+  padding: 1.5rem 1rem; height: 100%;
+}
+.beneficio .bi { font-size: 2rem; color: var(--mg-azul); }
+.beneficio h3 { margin-top: .5rem; font-weight: 600; }
+.beneficio p { color: var(--mg-gris); font-size: .9rem; margin-bottom: 0; }
+
+/* ---------- El proyecto ---------- */
+.video-pendiente {
+  background: repeating-linear-gradient(45deg, #e9eef4, #e9eef4 12px, #f5f7fa 12px, #f5f7fa 24px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--mg-gris); text-align: center; padding: 1rem;
+}
+.video-pendiente .bi { font-size: 3rem; color: var(--mg-azul); }
+.equipo {
+  display: flex; gap: .75rem; align-items: center; background: #fff;
+  border-radius: var(--mg-radio); box-shadow: var(--mg-sombra); padding: 1rem;
+}
+.equipo .bi { font-size: 2.2rem; color: var(--mg-turquesa); }
+#proyecto h3 .bi, #proyecto h3 { color: var(--mg-azul); }
+.list-group-item { font-size: .95rem; }
+
+/* ---------- Contacto ---------- */
+.contacto-datos li { margin-bottom: .75rem; display: flex; gap: .6rem; align-items: center; }
+.contacto-datos .bi {
+  width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--mg-fondo); color: var(--mg-turquesa); font-size: 1.1rem;
+}
+.form-control, .form-select { border-radius: 10px; padding: .6rem .85rem; }
+.form-control:focus, .form-select:focus { border-color: var(--mg-turquesa); box-shadow: 0 0 0 .2rem rgba(27,153,139,.2); }
+
+/* ---------- Carrito ---------- */
+.item-carrito .icono {
+  width: 46px; height: 46px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.3rem;
+}
+.item-carrito .cantidad .btn { padding: .1rem .5rem; }
+.carrito-vacio { color: var(--mg-gris); text-align: center; padding: 3rem 1rem; }
+.carrito-vacio .bi { font-size: 3rem; display: block; margin-bottom: .5rem; }
+
+/* ---------- Footer ---------- */
+footer a { text-decoration: none; }
+footer .bi { font-size: 1.1rem; }
+
+/* ---------- Accesibilidad ---------- */
+:focus-visible { outline: 3px solid var(--mg-ambar); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 575.98px) {
+  .hero { padding-block: 1.5rem; }
+  .stat strong { font-size: 1.5rem; }
+  #productos .d-flex.gap-2 { flex-direction: column; }
+  #productos .form-select { width: 100% !important; }
+}
+
+/* ---------- Ajustes de tabla y filtros ---------- */
+.thead-mg th { background: var(--mg-azul) !important; color: #fff !important; font-family: "Poppins"; font-weight: 600; }
+.orden { min-width: 160px; }
+
+/* =========================================================
+   Versión 2.0 — componentes agregados en la iteración Kanban
+   ========================================================= */
+.text-mg { color: var(--mg-azul) !important; }
+
+/* Favorito en la tarjeta */
+.btn-favorito {
+  position: absolute; top: .6rem; right: .6rem; width: 40px; height: 40px; border-radius: 50%;
+  border: none; background: rgba(255,255,255,.92); color: #C0392B; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); transition: transform .15s ease;
+}
+.btn-favorito .bi { font-size: 1.1rem !important; color: #C0392B !important; filter: none !important; }
+.btn-favorito:hover { transform: scale(1.1); }
+.enlace-detalle { background: none; border: none; padding: 0; text-align: left; color: inherit; font: inherit; }
+.enlace-detalle:hover { color: var(--mg-azul); text-decoration: underline; }
+
+/* Detalle */
+.detalle { border: none; border-radius: var(--mg-radio); overflow: hidden; }
+.detalle-imagen { min-height: 260px; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+.detalle-imagen .bi { font-size: 6rem; color: #fff; filter: drop-shadow(0 4px 8px rgba(0,0,0,.2)); }
+.detalle-imagen .etiqueta { position: absolute; top: .75rem; left: .75rem; background: var(--mg-ambar); color: var(--mg-azul-oscuro); font-size: .8rem; font-weight: 700; padding: .2rem .6rem; border-radius: 20px; }
+.detalle .precio { font-family: "Poppins"; font-size: 1.6rem; font-weight: 700; color: var(--mg-azul); }
+.detalle .precio-antes { text-decoration: line-through; color: var(--mg-gris); }
+.detalle .estrellas { color: var(--mg-ambar); }
+.detalle .bi-check2-circle, .detalle .bi-truck, .detalle .bi-arrow-repeat { color: var(--mg-turquesa); }
+
+/* Carrito: meta de envío */
+.meta-envio .progress { height: 8px; border-radius: 8px; background: #E4EAF1; }
+.meta-envio .progress-bar { background: var(--mg-ambar); transition: width .4s ease; }
+.meta-envio .progress-bar.completa { background: var(--mg-turquesa); }
+
+/* Pago */
+.btn-metodo { border: 2px solid #D5DCE4; border-radius: 10px; padding: .7rem; font-weight: 600; color: var(--mg-texto); background: #fff; }
+.btn-check:checked + .btn-metodo { border-color: var(--mg-azul); background: #EAF2F8; color: var(--mg-azul); }
+.resumen-pago { background: var(--mg-fondo); border-radius: var(--mg-radio); padding: 1rem 1.25rem; }
+
+/* Kanban */
+.kanban { display: grid; grid-template-columns: repeat(5, minmax(180px, 1fr)); align-items: start; gap: 1rem; overflow-x: auto; padding-bottom: .5rem; }
+.kanban-col { background: var(--mg-fondo); border-radius: var(--mg-radio); padding: .75rem; border-top: 4px solid var(--mg-azul); min-height: 160px; }
+.kanban-col.excedida { border-top-color: #C0392B; background: #FDECEA; }
+.kanban-cab { display: flex; justify-content: space-between; align-items: center; font-family: "Poppins"; font-weight: 600; color: var(--mg-azul); margin-bottom: .6rem; }
+.kanban-tarjeta { background: #fff; border-radius: 10px; padding: .55rem .7rem; margin-bottom: .5rem; box-shadow: 0 2px 6px rgba(11,60,93,.08); border-left: 4px solid var(--mg-turquesa); }
+.kanban-tarjeta.error { border-left-color: #C0392B; }
+.prioridad-alta { background: #C0392B; }
+.prioridad-media { background: var(--mg-ambar); color: var(--mg-azul-oscuro); }
+.prioridad-baja { background: var(--mg-gris); }
+.novedades .bi { color: var(--mg-turquesa); margin-right: .4rem; }
+@media (max-width: 991.98px) { .kanban { grid-template-columns: repeat(5, 220px); } }
+@media (max-width: 575.98px) { .kanban { grid-template-columns: 1fr; overflow-x: visible; } .kanban-col { min-height: 0; } }
